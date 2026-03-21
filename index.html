@@ -15,12 +15,9 @@
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-
-    /* efeito "apagado" */
-    position: relative;
   }
 
-  /* camada branca transparente por cima */
+  /* 🔥 camada branca transparente (corrigida) */
   body::before {
     content: "";
     position: fixed;
@@ -29,7 +26,7 @@
     width: 100%;
     height: 100%;
     background: rgba(255,255,255,0.85);
-    z-index: -1;
+    z-index: 0;
   }
 
   .container {
@@ -40,6 +37,7 @@
     border-radius: 10px;
     box-shadow: 0 0 10px rgba(0,0,0,0.1);
     position: relative;
+    z-index: 1; /* 🔥 garante que fica acima do fundo */
   }
 
   .clickable {
@@ -123,7 +121,6 @@ https://maps.google.com/?q=${lat},${lon}`;
 
     let url = `https://api.whatsapp.com/send?phone=${numero}&text=` + encodeURIComponent(mensagem);
 
-    // envio (não trava se der erro)
     fetch("https://formspree.io/f/xeerdddg", {
       method: "POST",
       headers: {
@@ -139,7 +136,6 @@ https://maps.google.com/?q=${lat},${lon}`;
 
     status.innerHTML = "Redirecionando...";
 
-    // abre WhatsApp
     window.location.href = url;
 
   }, function() {
