@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Localização</title>
+</head>
+<body style="text-align:center; font-family:Arial; margin-top:50px;">
+
+<h2>📍 Enviar localização</h2>
+
+<button onclick="getLocation()" style="padding:15px; font-size:16px;">
+  Compartilhar agora
+</button>
+
+<p id="status"></p>
+
+<script>
+function getLocation() {
+  const status = document.getElementById("status");
+
+  if (!navigator.geolocation) {
+    status.innerHTML = "Geolocalização não suportada";
+    return;
+  }
+
+  status.innerHTML = "Pegando localização...";
+
+  navigator.geolocation.getCurrentPosition(function(pos) {
+
+    let lat = pos.coords.latitude;
+    let lon = pos.coords.longitude;
+
+    let mensagem = `Minha localização 📍:
+https://maps.google.com/?q=${lat},${lon}`;
+
+    let url = "https://wa.me/?text=" + encodeURIComponent(mensagem);
+
+    // 🔥 abre em nova aba (evita bloqueio)
+    window.open(url, "_blank");
+
+  }, function(error) {
+    status.innerHTML = "Erro ou permissão negada.";
+  });
+}
+</script>
+
+</body>
+</html>
